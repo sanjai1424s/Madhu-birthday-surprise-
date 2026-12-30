@@ -3,56 +3,92 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday, Madhu! 🎂</title>
+<title>Madhu's Birthday Dino Run 🦖</title>
 <style>
+:root{--ink:#263247;--pink:#ff6d9d;--mint:#bdf4d9;--sky:#dff4ff}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:linear-gradient(135deg,#ffe1ec,#e3e7ff 55%,#d9fff0);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#45334c}
-.card{width:min(100%,520px);text-align:center;background:#ffffffdc;border:2px solid #fff;border-radius:30px;padding:30px 24px 34px;box-shadow:0 18px 55px #7d5c9630;position:relative;overflow:hidden}
-h1{font-size:clamp(2rem,8vw,3rem);margin:8px 0 4px;color:#ee6395}
-.sub{margin:0;color:#88728e}
-.dino-wrap{height:205px;display:grid;place-items:center;position:relative}
-.dino{font-size:116px;filter:drop-shadow(0 8px 3px #00000012);animation:bob 1.8s ease-in-out infinite;display:inline-block}
-.hat{position:absolute;top:20px;left:calc(50% + 22px);font-size:42px;transform:rotate(15deg);animation:tilt 1.4s ease-in-out infinite alternate}
-@keyframes bob{50%{transform:translateY(-9px) rotate(-2deg)}}
-@keyframes tilt{to{transform:rotate(25deg) translateY(-4px)}}
-.cake{font-size:38px;margin:2px}
-button{border:0;border-radius:999px;background:#ee6395;color:white;font-size:1rem;font-weight:700;padding:14px 23px;margin:18px 0 10px;box-shadow:0 7px 0 #c94e7b;cursor:pointer}
-button:active{transform:translateY(4px);box-shadow:0 3px 0 #c94e7b}
-.message{display:none;margin:20px auto 0;padding:22px 18px;background:#fff4f8;border-radius:20px;line-height:1.7;font-size:1.05rem;animation:appear .6s ease}
-.message.show{display:block}
-@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.heart{color:#ee6395}.footer{font-size:.82rem;color:#9b8aa0;margin-top:20px}
-.confetti{position:fixed;top:-20px;z-index:5;pointer-events:none;animation:fall 2.8s linear forwards}
-@keyframes fall{to{transform:translateY(110vh) rotate(650deg);opacity:.2}}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;background:linear-gradient(145deg,#ffe2ee,#dff3ff 55%,#e4ffe9);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+.shell{width:min(100%,650px);background:#ffffffed;border:2px solid white;border-radius:26px;padding:20px;box-shadow:0 18px 55px #526d8830;text-align:center}
+h1{margin:4px 0;color:#ed6091;font-size:clamp(1.7rem,6vw,2.5rem)}
+.lead{margin:4px 0 14px;color:#68758b}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800;margin:10px 2px}
+.score{background:#f1f8ff;border-radius:12px;padding:9px 13px}
+.goal{color:#68758b;font-size:.9rem}
+.track{height:245px;position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(#dff5ff 0 72%,#c5f1d9 72%);border:2px solid #d4eaf0;touch-action:manipulation;cursor:pointer;user-select:none}
+.sun{position:absolute;right:28px;top:22px;font-size:32px}
+.cloud{position:absolute;left:10%;top:42px;font-size:30px;opacity:.8}
+.ground{position:absolute;bottom:35px;left:0;width:100%;height:4px;background:#668c72}
+.dino{position:absolute;left:48px;bottom:39px;font-size:66px;line-height:1;transform:scaleX(-1);z-index:2;filter:drop-shadow(0 5px 2px #0002)}
+.obstacle{position:absolute;bottom:39px;right:-50px;font-size:43px;line-height:1;z-index:2}
+.jump{animation:jump .62s cubic-bezier(.2,.7,.3,1)}
+@keyframes jump{0%{transform:scaleX(-1) translateY(0)}45%{transform:scaleX(-1) translateY(-105px)}100%{transform:scaleX(-1) translateY(0)}}
+.groundline{position:absolute;bottom:19px;left:0;width:200%;border-top:3px dashed #7aa78a;opacity:.8}
+.instructions{font-size:.9rem;color:#64748b;margin:12px 0 6px}
+button{border:0;border-radius:999px;background:var(--pink);color:white;font-weight:800;font-size:1rem;padding:13px 22px;box-shadow:0 5px 0 #c94d7a;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #c94d7a}
+#startBtn{margin:10px}
+.overlay{position:absolute;inset:0;background:#ffffffd9;display:grid;place-items:center;padding:18px;z-index:5}
+.overlay[hidden]{display:none}
+.panel{max-width:390px}
+.panel .big{font-size:54px}
+.panel h2{color:#e65c91;margin:4px}
+.panel p{line-height:1.6}
+.wish{display:none;margin-top:16px;padding:20px 16px;border-radius:18px;background:#fff2f7;line-height:1.75;animation:fade .7s ease}
+.wish.show{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.small{font-size:.8rem;color:#8792a5;margin-top:12px}
 </style>
 </head>
 <body>
-<main class="card">
-  <div class="cake">🎂 ✨ 🎈</div>
-  <h1>Happy Birthday, Madhu!</h1>
-  <p class="sub">A tiny surprise, made just for you 💗</p>
-  <div class="dino-wrap"><span class="dino">🦖</span><span class="hat">🥳</span></div>
-  <p>You found your birthday dinosaur!</p>
-  <button id="wishBtn" type="button">Tap for your birthday wish 🎁</button>
-  <section class="message" id="message">
+<main class="shell">
+  <div style="font-size:30px">🎈 ✨ 🎂</div>
+  <h1>Madhu's Birthday Dino Run!</h1>
+  <p class="lead">Help the little dino reach 500 points to unlock your surprise 💗</p>
+  <div class="hud"><div class="score">SCORE: <span id="score">0</span></div><div class="goal">GOAL: 500</div></div>
+  <div class="track" id="track" role="button" aria-label="Tap to jump">
+    <div class="sun">☀️</div><div class="cloud">☁️</div>
+    <div class="ground"></div><div class="groundline"></div>
+    <div class="dino" id="dino">🦖</div>
+    <div class="obstacle" id="obstacle">🌵</div>
+    <div class="overlay" id="intro">
+      <div class="panel"><div class="big">🦖🎉</div><h2>Ready, birthday runner?</h2><p>Tap the screen or press the button to jump over the cacti. Reach <b>500 points</b> to reveal Madhu's birthday wish!</p><button id="startBtn">Start the run ▶</button></div>
+    </div>
+    <div class="overlay" id="finish" hidden>
+      <div class="panel"><div class="big">🎂💖🦖</div><h2>You did it, Madhu!</h2><p>500 points unlocked your birthday surprise!</p><button id="revealBtn">Open your birthday wish 💌</button></div>
+    </div>
+  </div>
+  <p class="instructions">Tap anywhere in the game area to jump • Keep going until 500!</p>
+  <section class="wish" id="wish">
+    <div style="font-size:42px">🎂🎉💐</div>
+    <h2 style="color:#e65c91">Happy Birthday, Madhu! ❤️</h2>
     Not everyone needs to be described with a thousand words. Some people are simply felt.<br><br>
-    And you're one of those rare people, Madhu. <span class="heart">❤️</span><br><br>
+    And you're one of those rare people, Madhu. ❤️<br><br>
     Stay the way you are. Happy Birthday! ✨
+    <div style="font-size:30px;margin-top:12px">🎈 💗 ✨</div>
   </section>
-  <div class="footer">Made with a little extra happiness 💕</div>
+  <div class="small">A little birthday adventure, made with love 💕</div>
 </main>
 <script>
-document.getElementById('wishBtn').addEventListener('click',()=>{
-  document.getElementById('message').classList.add('show');
-  document.getElementById('wishBtn').textContent='Yay! Happy Birthday! 🎉';
-  const colors=['#ff6f91','#ffd166','#7bdff2','#b2f7a1','#cdb4db'];
-  for(let i=0;i<48;i++){
-    const piece=document.createElement('span');piece.className='confetti';piece.textContent=['✦','♥','●','★'][Math.floor(Math.random()*4)];
-    piece.style.left=Math.random()*100+'vw';piece.style.color=colors[Math.floor(Math.random()*colors.length)];
-    piece.style.fontSize=(12+Math.random()*18)+'px';piece.style.animationDelay=(Math.random()*.7)+'s';
-    document.body.appendChild(piece);setTimeout(()=>piece.remove(),3600);
-  }
-});
+const track=document.getElementById('track'),dino=document.getElementById('dino'),obstacle=document.getElementById('obstacle');
+const scoreEl=document.getElementById('score'),intro=document.getElementById('intro'),finish=document.getElementById('finish'),wish=document.getElementById('wish');
+let score=0,running=false,raf=null,last=0,obX=0,jumping=false,jumpTimer=null;
+function placeObstacle(){obX=track.clientWidth+30;obstacle.style.right='auto';obstacle.style.left=obX+'px';}
+function jump(){if(!running||jumping)return;jumping=true;dino.classList.add('jump');jumpTimer=setTimeout(()=>{dino.classList.remove('jump');jumping=false},620)}
+function endRun(){running=false;if(raf)cancelAnimationFrame(raf);finish.hidden=false}
+function loop(t){if(!running)return;if(!last)last=t;const dt=Math.min(40,t-last);last=t;
+ score=Math.min(500,score+dt*0.055);scoreEl.textContent=Math.floor(score);
+ obX-=dt*.34;obstacle.style.left=obX+'px';
+ if(obX < -55){placeObstacle();obstacle.textContent=['🌵','🪨','🌵'][Math.floor(Math.random()*3)]}
+ const dinoTop=track.clientHeight-39-66-(jumping?75:0);
+ const obstacleNear=obX<112&&obX>55;
+ if(obstacleNear&&dinoTop>track.clientHeight-115){placeObstacle()}
+ if(score>=500){score=500;scoreEl.textContent='500';endRun();return}
+ raf=requestAnimationFrame(loop)}
+function start(){score=0;scoreEl.textContent='0';intro.hidden=true;finish.hidden=true;wish.classList.remove('show');running=true;last=0;placeObstacle();raf=requestAnimationFrame(loop)}
+document.getElementById('startBtn').addEventListener('click',e=>{e.stopPropagation();start()});
+track.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;if(running)jump()});
+document.getElementById('revealBtn').addEventListener('click',()=>{finish.hidden=true;wish.classList.add('show');wish.scrollIntoView({behavior:'smooth',block:'nearest'})});
+document.addEventListener('keydown',e=>{if((e.code==='Space'||e.code==='ArrowUp')&&running){e.preventDefault();jump()}});
 </script>
 </body>
 </html>
